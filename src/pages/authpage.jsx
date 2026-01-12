@@ -59,7 +59,7 @@ export const AuthPage = () => {
       }
       navigate(role === "educator" ? "/dashboard/educator" : "/dashboard/student");
     } catch (error) {
-      alert(error.response?.data?.message || "Something went wrong.");
+      alert(error.response?.data?.message || error.message || "Something went wrong.");
     } finally {
       setIsLoading(false);
     }
