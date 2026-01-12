@@ -1,7 +1,9 @@
 import axios from "axios";
 
+const BASE_URL = import.meta.env.VITE_BACKEND_URL;
+
 export const api = axios.create({
-  baseURL: "/api",
+  baseURL: `${BASE_URL}/api`,
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",
@@ -18,7 +20,7 @@ api.interceptors.request.use((config) => {
 
 // Helper for multipart (assignment upload)
 export const apiMultipart = axios.create({
-  baseURL: "/api",
+  baseURL: `${BASE_URL}/api`,
   withCredentials: true,
   headers: {
     "Content-Type": "multipart/form-data",
@@ -32,4 +34,3 @@ apiMultipart.interceptors.request.use((config) => {
   }
   return config;
 });
-
